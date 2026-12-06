@@ -7,8 +7,7 @@
 #include <sstream>
 #include <iostream>
 
-Analisador::Analisador() {
-}
+Analisador::Analisador(){}
 
 
 void  Analisador::debugar_linha_atual(const Quadrupla &quadrupla) {
@@ -58,11 +57,5 @@ ProgramaMT Analisador::ler_programa_mt(const std::string &caminho_arquivo) {
         programa.instrucoes.push_back(quadrupla);
     }
 
-
-
-
-
-
-
-    
+    return programa;
 }
