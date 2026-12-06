@@ -7,7 +7,7 @@
 class Fita{
 
 private:
-    Node *fita = nullptr;
+    Node *inicioFita = nullptr;
     Node *cabecote = nullptr;
     
     void validarCaractere(const char &c) const;

@@ -5,15 +5,15 @@
 
 #include <vector>
 
-class MaquinaDeTuring
-{
+class MaquinaDeTuring {
+
 private:
-    Fita fita;
+    Fita *fita;
 
     void criarFita(const std::vector<char> &entradas);
 
 public:
     explicit MaquinaDeTuring(const ProgramaMT &programa);
 
-    Fita executar(const std::vector<char> &entradas, bool modo_verbose);
+    std::vector<char> executar(const std::vector<char> &entradas, bool modo_verbose);
 };

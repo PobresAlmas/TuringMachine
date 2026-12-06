@@ -57,9 +57,9 @@ void Fita::criarFita(const std::vector<char> &entradas){
 
     validarFita(entradas);
 
-    fita = new Node();
-    fita->valor = entradas[0];
-    Node *aux = fita;
+    inicioFita = new Node();
+    inicioFita->valor = entradas[0];
+    Node *aux = inicioFita;
 
     for (size_t i = 1; i < entradas.size(); i++)
     {
@@ -75,13 +75,13 @@ void Fita::criarFita(const std::vector<char> &entradas){
 
 Fita::Fita(const std::vector<char> &entradas){
     criarFita(entradas);
-    cabecote = fita;
+    cabecote = inicioFita;
 }
 
 std::vector<char> Fita::getFita() const{
     std::vector<char> stringFita;
 
-    Node* aux = fita;
+    Node* aux = inicioFita;
     while (aux != nullptr){
         stringFita.push_back(aux->valor);
         aux = aux->direita;
@@ -92,12 +92,12 @@ std::vector<char> Fita::getFita() const{
 
 Fita::~Fita(){
 
-    if (fita == nullptr)
+    if (inicioFita == nullptr)
     {
         return;
     }
 
-    Node *aux = fita;
+    Node *aux = inicioFita;
     while (aux->direita != nullptr)
     {
         aux = aux->direita;
@@ -110,5 +110,5 @@ Fita::~Fita(){
         delete aux2;
     }
 
-    delete fita;
+    delete inicioFita;
 }
