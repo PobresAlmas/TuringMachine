@@ -2,6 +2,7 @@
 #include "MaquinaDeTuring.hpp"
 #include "Analisador.hpp"
 #include <iostream>
+#include <vector>
 
 int main(int argc, char const *argv[])
 {
@@ -15,9 +16,15 @@ int main(int argc, char const *argv[])
 
         MaquinaDeTuring maquina(programa);
 
-        std::string fitaFinal = maquina.executar(opcoes.entradas, opcoes.modo_verboso);
+        std::vector<char> fitaFinal = maquina.executar(opcoes.entradas, opcoes.modo_verboso);
 
-        std::cout << "Fita final: " << fitaFinal << std::endl;
+        std::cout << "Fita final: ";
+
+        for (const char &c : fitaFinal)
+        {
+            std::cout << c << " ";
+        }
+        std::cout << std::endl;
     }
     catch (const std::exception &e)
     {
