@@ -7,8 +7,10 @@
 #include <sstream>
 #include <iostream>
 
-Analisador::Analisador() {
-}
+Analisador::Analisador(){}
+
+
+
 
 
 void  Analisador::debugar_linha_atual(const Quadrupla &quadrupla) {
@@ -28,6 +30,18 @@ void Analisador::imprimir_programa_mt(const ProgramaMT &programa){
 }
 
 
+Quadrupla Analisador::recebe_linha(std::stringstream &fluxo, Quadrupla &quadrupla) {
+        std::getline(fluxo, quadrupla.estado_atual, ' ');
+        fluxo >> quadrupla.simbolo_lido;
+        fluxo >> quadrupla.simbolo_escrita;
+        std::getline(fluxo, quadrupla.proximo_estado, '\n');
+
+        if(quadrupla.simbolo_escrita == 'R') {quadrupla.tipo_acao = TipoAcao::MOVER_DIREITA; }
+        else if(quadrupla.simbolo_escrita == 'L') { quadrupla.tipo_acao = TipoAcao::MOVER_ESQUERDA; }
+        else quadrupla.tipo_acao = TipoAcao::ESCREVER;
+        return quadrupla;
+}
+
 ProgramaMT Analisador::ler_programa_mt(const std::string &caminho_arquivo) {
     std::string instrucao;
     std::vector<Quadrupla> instrucoes;
@@ -41,28 +55,11 @@ ProgramaMT Analisador::ler_programa_mt(const std::string &caminho_arquivo) {
     while(std::getline(entrada, instrucao, '\n')) {
         std::stringstream fluxo(instrucao);
 
+        quadrupla = Analisador::recebe_linha(fluxo, quadrupla);
 
-        std::getline(fluxo, quadrupla.estado_atual, ' ');
-        fluxo >> quadrupla.simbolo_lido;
-        fluxo >> quadrupla.simbolo_escrita;
-        std::getline(fluxo, quadrupla.proximo_estado, ' ');
-
-
-        Analisador::debugar_linha_atual(quadrupla);
-
-        if(quadrupla.simbolo_escrita == 'R') {quadrupla.tipo_acao = TipoAcao::MOVER_DIREITA; }
-        else if(quadrupla.simbolo_escrita == 'L') { quadrupla.tipo_acao = TipoAcao::MOVER_ESQUERDA; }
-        else quadrupla.tipo_acao = TipoAcao::ESCREVER;
-        
-        
         programa.instrucoes.push_back(quadrupla);
     }
 
-
-
-
-
-
-
-    
+    return programa;
 }
+
