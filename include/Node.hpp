@@ -11,9 +11,4 @@ struct Node{
         esquerda = nullptr;
         valor = 'B';
     }
-
-    void atualizaValor(const double &novoValor)
-    {
-        valor = novoValor;
-    }
 };
