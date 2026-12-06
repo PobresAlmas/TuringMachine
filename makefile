@@ -63,8 +63,11 @@ INCLUDES = $(patsubst %,-I%, $(INCLUDE_DIRS))
 LIB_DIRS = lib
 LIBS = $(patsubst %,-L%, $(LIB_DIRS))
 
-# Encontra todos os arquivos .cpp (incluindo subdiretórios) (/*.cpp para apenas o diretório atual)
-SOURCES := $(wildcard $(SRC_DIRS)/**/*.cpp)
+# Função recursiva para buscar arquivos em subdiretórios (compatível com Linux e Windows)
+rwildcard = $(foreach d,$(wildcard $(1:=/*)),$(call rwildcard,$d,$2) $(filter $(subst *,%,$2),$d))
+
+# Encontra todos os arquivos .cpp na raiz de src/ e em qualquer nível de subdiretórios
+SOURCES := $(strip $(call rwildcard,$(SRC_DIRS),*.cpp))
 # Cria lista de objetos a partir dos fontes
 OBJECTS := $(patsubst $(SRC_DIRS)/%.cpp,$(OBJ_DIR)/%.o,$(SOURCES))
 # Arquivos de dependência gerados
