@@ -44,7 +44,7 @@ ProgramaMT Analisador::ler_programa_mt(const std::string &caminho_arquivo) {
         std::getline(fluxo, quadrupla.estado_atual, ' ');
         fluxo >> quadrupla.simbolo_lido;
         fluxo >> quadrupla.simbolo_escrita;
-        std::getline(fluxo, quadrupla.proximo_estado, ' ');
+        std::getline(fluxo, quadrupla.proximo_estado, '\n');
 
 
         Analisador::debugar_linha_atual(quadrupla);
