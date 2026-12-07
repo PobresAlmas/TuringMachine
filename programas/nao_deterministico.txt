@@ -1,0 +1,7 @@
+q1 B R q2
+q2 1 R q3
+q2 B B q4
+q3 1 R q2
+q3 B B q3
+q4 B R q4
+q4 B B q5
