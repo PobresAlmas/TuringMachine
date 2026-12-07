@@ -4,15 +4,17 @@
 #include "MaquinaDeTuring.hpp"
 
 void MaquinaDeTuring::criarFita(const std::vector<char> &entradas){
+
     delete fita;
     fita = nullptr;
     fita = new Fita(entradas);
 }
 
-const Quadrupla* MaquinaDeTuring::buscarInstrucao(const std::string &estado_atual, char simbolo_lido) const{
+const Quadrupla *MaquinaDeTuring::buscarInstrucao(const std::string &estado_atual, char simbolo_lido) const{
 
     for (const Quadrupla &instrucao : programa.instrucoes){
-        if (instrucao.estado_atual == estado_atual && instrucao.simbolo_lido == simbolo_lido){
+        if (instrucao.estado_atual == estado_atual && instrucao.simbolo_lido == simbolo_lido)
+        {
             return &instrucao;
         }
     }
@@ -30,10 +32,10 @@ MaquinaDeTuring::~MaquinaDeTuring(){
 
 void MaquinaDeTuring::snapshot(const Quadrupla &instrucao) const{
 
-    std::cout << instrucao.estado_atual << " " 
-            << instrucao.simbolo_lido << " " 
-            << instrucao.simbolo_escrita << " "
-            << instrucao.proximo_estado << std::endl;
+    std::cout << instrucao.estado_atual << " "
+              << instrucao.simbolo_lido << " "
+              << instrucao.simbolo_escrita << " "
+              << instrucao.proximo_estado << std::endl;
 
     fita->imprimirFita();
 
@@ -53,15 +55,15 @@ std::string MaquinaDeTuring::executar(const std::vector<char> &entradas, bool mo
     while(true){
         char caractereAtual = fita->getValor();
 
-        const Quadrupla* instrucao = buscarInstrucao(estado_atual, caractereAtual);
+        const Quadrupla *instrucao = buscarInstrucao(estado_atual, caractereAtual);
 
-        if (instrucao == nullptr) {
-            if (modo_verbose) {
-                std::cout << "Programa finalizado: \n" 
-                << "O ultimo estado: "
-                << estado_atual << std::endl
-                << "O ultimo caractere: " 
-                << caractereAtual << std::endl;
+        if (instrucao == nullptr){
+            if (modo_verbose){
+                std::cout << "Programa finalizado: \n"
+                          << "O ultimo estado: "
+                          << estado_atual << std::endl
+                          << "O ultimo caractere: "
+                          << caractereAtual << std::endl;
 
                 std::cout << "Estado da fita: ";
                 fita->imprimirFita();
@@ -70,31 +72,32 @@ std::string MaquinaDeTuring::executar(const std::vector<char> &entradas, bool mo
             break;
         }
 
-        if (modo_verbose) snapshot(*instrucao);
+        if (modo_verbose)
+            snapshot(*instrucao);
 
         switch (instrucao->tipo_acao){
 
-            case TipoAcao::MOVER_DIREITA:
+        case TipoAcao::MOVER_DIREITA:
 
-                fita->moverDireita();
-                break;
-            
-            case TipoAcao::MOVER_ESQUERDA:
+            fita->moverDireita();
+            break;
 
-                fita->moverEsquerda();
-                break;
+        case TipoAcao::MOVER_ESQUERDA:
 
-            case TipoAcao::ESCREVER:
+            fita->moverEsquerda();
+            break;
 
-                fita->setValor(instrucao->simbolo_escrita);
-                break;
+        case TipoAcao::ESCREVER:
 
-            default:
-                break;
+            fita->setValor(instrucao->simbolo_escrita);
+            break;
+
+        default:
+            break;
         }
 
         estado_atual = instrucao->proximo_estado;
     }
-    
+
     return fita->getFita();
 }

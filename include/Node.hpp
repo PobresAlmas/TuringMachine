@@ -1,12 +1,14 @@
 #pragma once
 
-struct Node{
+struct Node
+{
 
     Node *direita;
     Node *esquerda;
     char valor;
-   
-    Node(){
+
+    Node()
+    {
         direita = nullptr;
         esquerda = nullptr;
         valor = 'B';

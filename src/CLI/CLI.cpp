@@ -25,19 +25,17 @@ OpcoesCLI ler_argumentos_cli(const int argc, char const *argv[])
         throw std::invalid_argument("Falta colocar as entradas (B e 1) e o caminho do arquivo de programa (Opcional) como argumentos.\nExemplo: ./turing_machine -v B 1 B 1 programas/soma.txt");
     }
 
-    for (; i < argc; i++)
+    std::string entrada = argv[i++];
+
+    for (size_t j = 0; j < entrada.length(); j++)
     {
-        if (argv[i] == std::string("b") or argv[i] == std::string("B"))
+        if (entrada[j] == 'B' || entrada[j] == 'b')
         {
             opcoes.entradas.push_back('B');
         }
-        else if (argv[i] == std::string("1"))
+        else if (entrada[j] == '1')
         {
             opcoes.entradas.push_back('1');
-        }
-        else
-        {
-            break;
         }
     }
 

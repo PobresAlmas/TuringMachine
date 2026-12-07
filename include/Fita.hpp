@@ -4,17 +4,18 @@
 
 #include "Node.hpp"
 
-class Fita{
+class Fita
+{
 
 private:
     Node *inicioFita = nullptr;
     Node *cabecote = nullptr;
-    
+
     void validarCaractere(const char &c) const;
     void validarFita(const std::vector<char> &entradas) const;
     void criarFita(const std::vector<char> &entradas);
+
 public:
-    
     Fita(const std::vector<char> &entradas);
     void moverDireita();
     void moverEsquerda();
