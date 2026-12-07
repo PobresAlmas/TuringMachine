@@ -50,7 +50,6 @@ std::string MaquinaDeTuring::executar(const std::vector<char> &entradas, bool mo
 
     std::string estado_atual = programa.estado_inicial;
 
-    int minimoPassos = 10000;
     while(true){
         char caractereAtual = fita->getValor();
 
@@ -94,12 +93,7 @@ std::string MaquinaDeTuring::executar(const std::vector<char> &entradas, bool mo
                 break;
         }
 
-        if (!minimoPassos){
-            throw std::runtime_error("Programa em loop (parece não ser computável ó haha)");
-        }
-
         estado_atual = instrucao->proximo_estado;
-        minimoPassos--;
     }
     
     return fita->getFita();
