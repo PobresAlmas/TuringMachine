@@ -13,8 +13,7 @@ void MaquinaDeTuring::criarFita(const std::vector<char> &entradas){
 const Quadrupla *MaquinaDeTuring::buscarInstrucao(const std::string &estado_atual, char simbolo_lido) const{
 
     for (const Quadrupla &instrucao : programa.instrucoes){
-        if (instrucao.estado_atual == estado_atual && instrucao.simbolo_lido == simbolo_lido)
-        {
+        if (instrucao.estado_atual == estado_atual && instrucao.simbolo_lido == simbolo_lido){
             return &instrucao;
         }
     }

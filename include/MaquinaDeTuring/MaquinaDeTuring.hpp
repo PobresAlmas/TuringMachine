@@ -5,8 +5,7 @@
 
 #include <vector>
 
-class MaquinaDeTuring
-{
+class MaquinaDeTuring{
 
 private:
     Fita *fita = nullptr;

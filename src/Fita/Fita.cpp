@@ -3,11 +3,9 @@
 
 #include "Fita/Fita.hpp"
 
-void Fita::moverDireita()
-{
+void Fita::moverDireita(){
 
-    if (cabecote->direita == nullptr)
-    {
+    if (cabecote->direita == nullptr){
         Node *aux = new Node();
         aux->esquerda = cabecote;
         cabecote->direita = aux;
@@ -16,55 +14,26 @@ void Fita::moverDireita()
     cabecote = cabecote->direita;
 }
 
-void Fita::moverEsquerda()
-{
+void Fita::moverEsquerda(){
 
-    if (cabecote->esquerda == nullptr)
-    {
+    if (cabecote->esquerda == nullptr){
         throw std::runtime_error("Não é possível se mover para esquerda, cabeçote no início da fita");
     }
 
     cabecote = cabecote->esquerda;
 }
 
-char Fita::getValor() const
-{
+char Fita::getValor() const{
     return cabecote->valor;
 }
 
-void Fita::validarCaractere(const char &c) const
-{
-    if (c != 'B' && c != '1')
-    {
-        throw std::invalid_argument("Caractere passado não presente no alfabeto {B, 1}!");
-    }
-}
-
-void Fita::setValor(const char &c)
-{
-    validarCaractere(c);
+void Fita::setValor(const char &c){
 
     cabecote->valor = c;
 }
 
-void Fita::validarFita(const std::vector<char> &entradas) const
-{
 
-    if (entradas.empty())
-    {
-        throw std::invalid_argument("Fila vazia!");
-    }
-
-    for (char c : entradas)
-    {
-        validarCaractere(c);
-    }
-}
-
-void Fita::criarFita(const std::vector<char> &entradas)
-{
-
-    validarFita(entradas);
+void Fita::criarFita(const std::vector<char> &entradas){
 
     inicioFita = new Node();
     inicioFita->valor = entradas[0];
@@ -82,14 +51,12 @@ void Fita::criarFita(const std::vector<char> &entradas)
     }
 }
 
-Fita::Fita(const std::vector<char> &entradas)
-{
+Fita::Fita(const std::vector<char> &entradas){
     criarFita(entradas);
     cabecote = inicioFita;
 }
 
-std::string Fita::getFita() const
-{
+std::string Fita::getFita() const{
     std::string stringFita;
 
     Node *aux = inicioFita;
@@ -102,19 +69,15 @@ std::string Fita::getFita() const
     return stringFita;
 }
 
-void Fita::imprimirFita() const
-{
+void Fita::imprimirFita() const{
 
     Node *aux = inicioFita;
 
-    while (aux != nullptr)
-    {
-        if (aux == cabecote)
-        {
+    while (aux != nullptr){
+        if (aux == cabecote){
             std::cout << '[' << aux->valor << ']';
         }
-        else
-        {
+        else {
             std::cout << aux->valor;
         }
 
@@ -124,22 +87,18 @@ void Fita::imprimirFita() const
     std::cout << std::endl;
 }
 
-Fita::~Fita()
-{
+Fita::~Fita(){
 
-    if (inicioFita == nullptr)
-    {
+    if (inicioFita == nullptr){
         return;
     }
 
     Node *aux = inicioFita;
-    while (aux->direita != nullptr)
-    {
+    while (aux->direita != nullptr){
         aux = aux->direita;
     }
 
-    while (aux->esquerda != nullptr)
-    {
+    while (aux->esquerda != nullptr){
         Node *aux2 = aux;
         aux = aux2->esquerda;
         delete aux2;
