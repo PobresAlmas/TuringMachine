@@ -12,7 +12,7 @@ int main(int argc, char const *argv[])
     {
         OpcoesCLI opcoes = ler_argumentos_cli(argc, argv);
 
-        ProgramaMT programa = Analisador::ler_programa_mt("programas/soma.txt");
+        ProgramaMT programa = Analisador::ler_programa_mt(opcoes.caminho_arquivo);
         // Analisador::imprimir_programa_mt(programa);
         MaquinaDeTuring maquina(programa);
 

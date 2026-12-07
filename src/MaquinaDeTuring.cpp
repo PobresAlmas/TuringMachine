@@ -35,7 +35,9 @@ void MaquinaDeTuring::snapshot(const Quadrupla &instrucao) const{
             << instrucao.simbolo_escrita << " "
             << instrucao.proximo_estado << std::endl;
 
-    std::cout << fita->getFita() << std::endl;
+    fita->imprimirFita();
+
+    std::cout << std::endl;
 }
 
 std::string MaquinaDeTuring::executar(const std::vector<char> &entradas, bool modo_verbose){
@@ -56,13 +58,15 @@ std::string MaquinaDeTuring::executar(const std::vector<char> &entradas, bool mo
 
         if (instrucao == nullptr) {
             if (modo_verbose) {
-                std::cout << "Programa finalizado: " 
-                << estado_atual 
-                << " " 
-                << caractereAtual
-                << std::endl;
+                std::cout << "Programa finalizado: \n" 
+                << "O ultimo estado: "
+                << estado_atual << std::endl
+                << "O ultimo caractere: " 
+                << caractereAtual << std::endl;
 
-                std::cout << "Estado da fita: " << fita->getFita() << std::endl;
+                std::cout << "Estado da fita: ";
+                fita->imprimirFita();
+                std::cout << std::endl;
             }
             break;
         }

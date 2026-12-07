@@ -20,6 +20,7 @@ public:
     void moverEsquerda();
     char getValor() const;
     void setValor(const char &c);
+    void imprimirFita() const;
     std::string getFita() const;
 
     ~Fita();
