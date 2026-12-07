@@ -1,8 +1,6 @@
 #include "../include/Analisador.hpp"
 #include "../include/Tipos.hpp"
 #include <fstream>
-#include <string>
-#include <vector>
 #include <stdexcept>
 #include <sstream>
 #include <iostream>
@@ -25,10 +23,11 @@ void Analisador::imprimir_programa_mt(const ProgramaMT &programa) {
 }
 
 Quadrupla Analisador::recebe_linha(std::stringstream &fluxo, Quadrupla &quadrupla) {
-    std::getline(fluxo, quadrupla.estado_atual, ' ');
+    fluxo >> quadrupla.estado_atual;
     fluxo >> quadrupla.simbolo_lido;
     fluxo >> quadrupla.simbolo_escrita;
     fluxo >> quadrupla.proximo_estado;
+
     // std::getline(fluxo, quadrupla.proximo_estado, '\n');
     // std::cout << quadrupla.proximo_estado << "|" << std::endl;
 
