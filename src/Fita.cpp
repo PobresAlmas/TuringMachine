@@ -1,4 +1,5 @@
 #include <stdexcept>
+#include <iostream>
 
 #include "Fita.hpp"
 
@@ -83,6 +84,23 @@ std::string Fita::getFita() const{
     }
 
     return stringFita;
+}
+
+void Fita::imprimirFita() const{
+    
+    Node* aux = inicioFita;
+
+    while (aux != nullptr) {
+        if (aux == cabecote) {
+            std::cout << '[' << aux->valor << ']';
+        } else {
+            std::cout << aux->valor;
+        }
+
+        aux = aux->direita;
+    }
+
+    std::cout << std::endl;
 }
 
 Fita::~Fita(){
