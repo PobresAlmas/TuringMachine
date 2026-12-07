@@ -5,7 +5,8 @@
 
 #include <vector>
 
-class MaquinaDeTuring {
+class MaquinaDeTuring
+{
 
 private:
     Fita *fita = nullptr;
@@ -13,7 +14,7 @@ private:
 
     void criarFita(const std::vector<char> &entradas);
     void snapshot(const Quadrupla &instrucao) const;
-    const Quadrupla* buscarInstrucao(const std::string &estado_atual, char simbolo_lido) const;
+    const Quadrupla *buscarInstrucao(const std::string &estado_atual, char simbolo_lido) const;
 
 public:
     explicit MaquinaDeTuring(const ProgramaMT &programa);
