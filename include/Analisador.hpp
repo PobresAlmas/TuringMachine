@@ -2,7 +2,6 @@
 #define ANALISADOR_HPP
 
 #include "Tipos.hpp"
-#include <string>
 
 class Analisador
 {
