@@ -1,7 +1,7 @@
 #include <stdexcept>
 #include <iostream>
 
-#include "Fita.hpp"
+#include "Fita/Fita.hpp"
 
 void Fita::moverDireita()
 {
