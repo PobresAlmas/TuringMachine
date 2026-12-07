@@ -1,7 +1,7 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "MaquinaDeTuring.hpp"
+#include "MaquinaDeTuring/MaquinaDeTuring.hpp"
 
 void MaquinaDeTuring::criarFita(const std::vector<char> &entradas){
 

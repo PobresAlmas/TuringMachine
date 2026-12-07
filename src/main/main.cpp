@@ -1,5 +1,5 @@
 #include "CLI/CLI.hpp"
-#include "MaquinaDeTuring.hpp"
+#include "MaquinaDeTuring/MaquinaDeTuring.hpp"
 #include "Analisador.hpp"
 #include <iostream>
 #include <vector>
