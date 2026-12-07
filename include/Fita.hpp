@@ -20,7 +20,7 @@ public:
     void moverEsquerda();
     char getValor() const;
     void setValor(const char &c);
-    std::vector<char> getFita() const;
+    std::string getFita() const;
 
     ~Fita();
 };
