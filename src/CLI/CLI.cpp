@@ -29,14 +29,7 @@ OpcoesCLI ler_argumentos_cli(const int argc, char const *argv[])
 
     for (size_t j = 0; j < entrada.length(); j++)
     {
-        if (entrada[j] == 'B' || entrada[j] == 'b')
-        {
-            opcoes.entradas.push_back('B');
-        }
-        else if (entrada[j] == '1')
-        {
-            opcoes.entradas.push_back('1');
-        }
+        opcoes.entradas.push_back(entrada[j]);
     }
 
     std::filesystem::create_directory("programas");
