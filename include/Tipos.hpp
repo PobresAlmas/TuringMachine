@@ -3,15 +3,13 @@
 #include <string>
 #include <vector>
 
-enum class TipoAcao
-{
+enum class TipoAcao {
     ESCREVER,
     MOVER_ESQUERDA,
     MOVER_DIREITA
 };
 
-struct Quadrupla
-{
+struct Quadrupla {
     std::string estado_atual;
     char simbolo_lido;
     TipoAcao tipo_acao;
@@ -19,14 +17,12 @@ struct Quadrupla
     std::string proximo_estado;
 };
 
-struct ProgramaMT
-{
+struct ProgramaMT {
     std::string estado_inicial;
     std::vector<Quadrupla> instrucoes;
 };
 
-struct OpcoesCLI
-{
+struct OpcoesCLI {
     std::string caminho_arquivo;
     bool modo_verboso;
     std::vector<char> entradas;
