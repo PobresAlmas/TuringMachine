@@ -4,8 +4,7 @@
 
 void Fita::moverDireita(){
 
-    if (cabecote->direita == nullptr)
-    {
+    if (cabecote->direita == nullptr){
         Node *aux = new Node();
         aux->esquerda = cabecote;
         cabecote->direita = aux;
@@ -16,8 +15,7 @@ void Fita::moverDireita(){
 
 void Fita::moverEsquerda(){
 
-    if (cabecote->esquerda == nullptr)
-    {
+    if (cabecote->esquerda == nullptr){
         throw std::runtime_error("Não é possível se mover para esquerda, cabeçote no início da fita");
     }
 
@@ -42,13 +40,11 @@ void Fita::setValor(const char &c){
 
 void Fita::validarFita(const std::vector<char> &entradas) const{
 
-    if (entradas.empty())
-    {
+    if (entradas.empty()){
         throw std::invalid_argument("Fila vazia!");
     }
 
-    for (char c : entradas)
-    {
+    for (char c : entradas){
         validarCaractere(c);
     }
 }
@@ -61,8 +57,7 @@ void Fita::criarFita(const std::vector<char> &entradas){
     inicioFita->valor = entradas[0];
     Node *aux = inicioFita;
 
-    for (size_t i = 1; i < entradas.size(); i++)
-    {
+    for (size_t i = 1; i < entradas.size(); i++){
 
         Node *novo = new Node();
         novo->valor = entradas[i];
@@ -78,8 +73,8 @@ Fita::Fita(const std::vector<char> &entradas){
     cabecote = inicioFita;
 }
 
-std::vector<char> Fita::getFita() const{
-    std::vector<char> stringFita;
+std::string Fita::getFita() const{
+    std::string stringFita;
 
     Node* aux = inicioFita;
     while (aux != nullptr){
@@ -92,19 +87,16 @@ std::vector<char> Fita::getFita() const{
 
 Fita::~Fita(){
 
-    if (inicioFita == nullptr)
-    {
+    if (inicioFita == nullptr){
         return;
     }
 
     Node *aux = inicioFita;
-    while (aux->direita != nullptr)
-    {
+    while (aux->direita != nullptr){
         aux = aux->direita;
     }
 
-    while (aux->esquerda != nullptr)
-    {
+    while (aux->esquerda != nullptr){
         Node *aux2 = aux;
         aux = aux2->esquerda;
         delete aux2;

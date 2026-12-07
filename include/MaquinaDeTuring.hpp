@@ -8,12 +8,16 @@
 class MaquinaDeTuring {
 
 private:
-    Fita *fita;
+    Fita *fita = nullptr;
+    ProgramaMT programa;
 
     void criarFita(const std::vector<char> &entradas);
+    void snapshot(const Quadrupla &instrucao) const;
+    const Quadrupla* buscarInstrucao(const std::string &estado_atual, char simbolo_lido) const;
 
 public:
     explicit MaquinaDeTuring(const ProgramaMT &programa);
+    ~MaquinaDeTuring();
 
-    std::vector<char> executar(const std::vector<char> &entradas, bool modo_verbose);
+    std::string executar(const std::vector<char> &entradas, bool modo_verbose);
 };
