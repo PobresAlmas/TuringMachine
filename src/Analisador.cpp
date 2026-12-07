@@ -29,7 +29,9 @@ Quadrupla Analisador::recebe_linha(std::stringstream &fluxo, Quadrupla &quadrupl
     std::getline(fluxo, quadrupla.estado_atual, ' ');
     fluxo >> quadrupla.simbolo_lido;
     fluxo >> quadrupla.simbolo_escrita;
-    std::getline(fluxo, quadrupla.proximo_estado, '\n');
+    fluxo >> quadrupla.proximo_estado;
+    //std::getline(fluxo, quadrupla.proximo_estado, '\n');
+    //std::cout << quadrupla.proximo_estado << "|" << std::endl;
 
     if (quadrupla.simbolo_escrita == 'R'){
         quadrupla.tipo_acao = TipoAcao::MOVER_DIREITA;
@@ -60,6 +62,8 @@ ProgramaMT Analisador::ler_programa_mt(const std::string &caminho_arquivo){
 
         programa.instrucoes.push_back(quadrupla);
     }
+
+    programa.estado_inicial = programa.instrucoes[0].estado_atual;
 
     return programa;
 }
